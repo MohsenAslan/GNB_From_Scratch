@@ -1,0 +1,18 @@
+# Local virtual environment
+.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local assignment spec (not part of the deliverable)
+GNB_From_Scratch_Assignment.pdf
