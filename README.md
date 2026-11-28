@@ -1,6 +1,6 @@
 # GNB From Scratch
 
-Private workspace for the TFML Machine Learning assignment: implementing a Gaussian Naive Bayes classifier from scratch with NumPy, including stratified splitting, evaluation metrics, experiments, visualizations, and verification against scikit-learn.
+A from-scratch Gaussian Naive Bayes classifier built with NumPy and validated against scikit-learn. The project covers the complete workflow: data preparation, model implementation, evaluation metrics, experiments on the model's assumptions, visualization, and reference-model verification.
 
 ## What you need before you start
 
@@ -21,11 +21,11 @@ You do **not** need a GPU and you do **not** need to download any dataset: the n
 | `pandas` | Tabular data handling / exploration |
 | `matplotlib` | Plots and visualizations |
 | `scikit-learn` | The built-in dataset and reference model for verification |
-| `jupyter` | Jupyter Notebook / JupyterLab, to open and run `gnb.ipynb` |
+| `jupyter` | Jupyter Notebook / JupyterLab, to open and run `GNB_20240686_20242260.ipynb` |
 
 ## Step 1 — Get the project on your PC
 
-Clone the repository (or download and unzip it), then open a terminal in the project folder — the folder that contains `gnb.ipynb` and `requirements.txt`:
+Clone the repository (or download and unzip it), then open a terminal in the project folder — the folder that contains `GNB_20240686_20242260.ipynb` and `requirements.txt`:
 
 ```bash
 git clone https://github.com/MohsenAslan/GNB_From_Scratch.git
@@ -94,18 +94,18 @@ jupyter --version
 Start Jupyter from the project folder (with `.venv` still activated):
 
 ```bash
-jupyter lab gnb.ipynb
+jupyter lab GNB_20240686_20242260.ipynb
 ```
 
 or, if you prefer the classic interface:
 
 ```bash
-jupyter notebook gnb.ipynb
+jupyter notebook GNB_20240686_20242260.ipynb
 ```
 
 Jupyter will open in your browser. Then:
 
-1. Open `gnb.ipynb` if it is not already open.
+1. Open `GNB_20240686_20242260.ipynb` if it is not already open.
 2. In the top-right corner, select the Python kernel from your virtual environment (shown as `Python 3` / `.venv`). If it is missing, see the troubleshooting section below.
 3. Run all cells: **Kernel → Restart Kernel and Run All Cells** (or **Cell → Run All**).
 
@@ -123,6 +123,30 @@ Training Shape: (456, 30)
 Testing Shape: (113, 30)
 ```
 
+## Project Summary
+
+### Implementation
+
+- `GaussianNaiveBayes` is implemented entirely with NumPy. `fit` estimates per-class means, variances, and priors with variance smoothing; `predict_proba` computes posteriors in log space for numerical stability; `predict` returns the most likely class.
+- A seeded, stratified 80/20 train–test split written from scratch keeps the class proportions identical across both splits.
+- Evaluation utilities are also built from scratch: confusion matrix, accuracy, precision, recall, F1, and macro averages, with safe handling of zero denominators.
+
+### Experiments and findings
+
+- **Feature scaling:** Standardizing all 30 features leaves test accuracy unchanged at 93.81%, confirming that scaling is not needed for this classifier.
+- **Redundant features:** Duplicating the most informative feature inflates confidence without improving reliability. On a single feature, confidence rises from 0.92 to 0.99 while accuracy drops from 0.93 to 0.91; with all 30 features, accuracy stays around 94% and confidence is already saturated near 0.999. This makes the effect of violating the independence assumption visible.
+- **Visualization:** Fitted Gaussian curves for both classes are plotted for all 30 features, together with 2D decision regions built from `worst concave points` and `worst perimeter` (94.69% test accuracy). The decision boundaries are curved because each class has its own variance.
+- **Reference verification:** With matching smoothing, means, variances, class priors, and probabilities match `sklearn.naive_bayes.GaussianNB`, with 100% prediction agreement on both the Breast Cancer dataset and a small sanity dataset.
+
+### Results
+
+| Dataset | Accuracy | Macro F1 |
+| --- | --- | --- |
+| Breast Cancer (test set) | 0.9381 | 0.9346 |
+| Sanity dataset | 1.0000 | 1.0000 |
+
+Generated figures (confusion matrices, feature-scaling and duplication experiments, Gaussian fits, and decision regions) are saved in the `images/` folder.
+
 ## Troubleshooting
 
 | Problem | Fix |
@@ -137,10 +161,11 @@ Testing Shape: (113, 30)
 
 ```text
 .
-├── README.md          # this setup and run guide
-├── gnb.ipynb          # the assignment notebook
-├── requirements.txt   # Python dependencies
-└── .gitignore         # keeps .venv/, caches and checkpoints out of Git
+├── README.md                         # setup, run guide and project summary
+├── GNB_20240686_20242260.ipynb       # the complete notebook
+├── requirements.txt                 # Python dependencies
+├── .gitignore                       # keeps .venv/, caches and checkpoints out of Git
+└── images/                           # generated figures from the experiments
 ```
 
 The assignment PDF and the local `.venv/` folder are intentionally not tracked in Git.
